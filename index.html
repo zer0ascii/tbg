@@ -78,6 +78,27 @@
             location.reload();
         }
     }
+         if (choice === "forest") {
+    text.innerText = "Du bist jetzt in einem dunklen Wald. Es raschelt überall.";
+    choices.innerHTML = `
+        <button onclick="goTo('explore')">Den Wald erkunden</button>
+        <button onclick="goTo('return')">Zurück zum Fluss</button>
+    `;
+}
+
+if (choice === "explore") {
+    text.innerText = "Du findest eine alte Hütte mit Vorräten.";
+    choices.innerHTML = `<button onclick="goTo('backToForest')">Zurück zum Wald</button>`;
+}
+
+if (choice === "return") {
+    location.reload();
+}
+
+if (choice === "backToForest") {
+    goTo('forest');
+}
+ 
 </script>
 
 </body>
