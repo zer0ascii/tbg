@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Taktikspiel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #111;
+            color: #eee;
+            padding: 40px;
+        }
+        #game {
+            max-width: 600px;
+            margin: auto;
+        }
+        button {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            width: 100%;
+            background-color: #333;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<div id="game">
+    <p id="text">Du stehst vor einem Fluss. Das Wasser ist tief und kalt.</p>
+    <div id="choices">
+        <button onclick="goTo('swim')">Durchschwimmen</button>
+        <button onclick="goTo('bridge')">Nach einer Brücke suchen</button>
+    </div>
+</div>
+
+<script>
+    function goTo(choice) {
+        const text = document.getElementById("text");
+        const choices = document.getElementById("choices");
+
+        if (choice === "swim") {
+            text.innerText = "Du gehst ins Wasser. Die Strömung ist stark.";
+            choices.innerHTML = `
+                <button onclick="goTo('drown')">Weiter schwimmen</button>
+                <button onclick="goTo('back')">Zurück ans Ufer</button>
+            `;
+        }
+
+        if (choice === "bridge") {
+            text.innerText = "Du findest eine alte Holzbrücke.";
+            choices.innerHTML = `
+                <button onclick="goTo('cross')">Überqueren</button>
+                <button onclick="goTo('ignore')">Ignorieren</button>
+            `;
+        }
+
+        if (choice === "drown") {
+            text.innerText = "Die Strömung reißt dich mit. Du bist ertrunken. ☠️";
+            choices.innerHTML = `<button onclick="location.reload()">Neustart</button>`;
+        }
+
+        if (choice === "cross") {
+            text.innerText = "Die Brücke hält. Du hast den Fluss überquert! 🎉";
+            choices.innerHTML = `<button onclick="location.reload()">Neustart</button>`;
+        }
+
+        if (choice === "back") {
+            location.reload();
+        }
+
+        if (choice === "ignore") {
+            location.reload();
+        }
+    }
+</script>
+
+</body>
+</html>
